@@ -1,0 +1,57 @@
+SALVADANAIO DI GRETA & DARIO - installazione con sincronizzazione automatica
+=====================================================================
+
+L'app vive sui telefoni e funziona anche offline. Per allinearsi da sola
+usa un piccolo database Firebase (Google), GRATIS per un uso come il vostro.
+Lo create voi: i dati stanno nel VOSTRO account, nessun altro li vede.
+
+PARTE 1 - Creare il database (10 minuti, una volta sola, meglio dal computer)
+---------------------------------------------------------------------------
+1. Vai su https://console.firebase.google.com e accedi con un account Google.
+2. "Crea un progetto" (nome a piacere, es. salvadanaio). Google Analytics: disattivalo.
+3. Menu a sinistra > Build/Crea > Authentication > Inizia
+   > scheda "Metodo di accesso" > "Anonimo" > Attiva > Salva.
+4. Menu > Build/Crea > Firestore Database > Crea database
+   > posizione in Europa (es. eur3 o europe-west8 Milano) > modalità produzione > Crea.
+5. Sempre in Firestore, scheda "Regole": cancella tutto, incolla questo e premi Pubblica:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /coppie/{room}/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+6. Ingranaggio in alto a sinistra > Impostazioni progetto > in fondo "Le tue app"
+   > icona Web </> > dai un nome > Registra (NON serve Firebase Hosting).
+   Ti mostra un blocco che inizia con:  const firebaseConfig = { apiKey: ...
+   Copialo tutto e tienilo da parte (es. mandalo a te stesso su WhatsApp).
+
+PARTE 2 - Mettere l'app online per installarla (5 minuti)
+---------------------------------------------------------
+1. Crea un account su github.com.
+2. Nuovo repository (es. "salvadanaio", pubblico) > Add file > Upload files
+   > carica TUTTI i file di questa cartella > Commit.
+3. Settings > Pages > Branch: main / root > Save.
+   Dopo 1-2 minuti l'app è su:  https://TUONOME.github.io/salvadanaio/
+4. Torna su Firebase > Authentication > Impostazioni > Domini autorizzati
+   > Aggiungi dominio > TUONOME.github.io
+
+(Su GitHub ci sono solo i file dell'app, non i vostri dati.)
+
+PARTE 3 - Installare e collegare i telefoni
+-------------------------------------------
+iPhone: apri il link con Safari > Condividi > "Aggiungi alla schermata Home".
+Android: apri il link con Chrome > menu ⋮ > "Installa app".
+
+Primo telefono: inserisci i vostri nomi > Impostazioni > Sincronizzazione automatica
+  > incolla il blocco firebaseConfig > "Crea collegamento"
+  > manda il codice (inizia con SALV-) all'altro telefono.
+Secondo telefono: apri l'app > incolla il codice in "Collega questo telefono".
+
+Fatto: da ora ogni spesa o versamento compare da solo sull'altro telefono.
+Senza rete potete registrare lo stesso; si allinea appena torna internet.
+
+Nota: il codice SALV- è la "chiave" del vostro salvadanaio: non mandatelo ad altri.
